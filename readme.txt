@@ -1,4 +1,4 @@
-=== Gratis Invoice ===
+=== Juslintek Invoices ===
 Contributors: juslintek
 Tags: invoice, invoicing, estimates, billing, accounting
 Requires at least: 6.0
@@ -12,32 +12,23 @@ Invoicing and estimates with printable, PDF-ready output and multi-currency supp
 
 == Description ==
 
-Invoicing and estimates with printable, PDF-ready output and multi-currency support.
-
-Part of the Gratis suite — a collection of free, no-upsell WordPress plugins.
+Juslintek Invoices provides invoice management in WordPress with line items, automatic total recalculation, printable HTML output, and multi-currency settings.
 
 **Features:**
 
 * Invoices with line items and auto-recalculated totals
-* Printable, PDF-ready output
+* Printable, PDF-ready HTML output (`window.print()`)
 * Multi-currency support
-* Configurable business name, currency and due-days defaults
-
-**Philosophy:**
-
-Everything is free. No "Pro" version, no locked features, no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
+* Configurable business name, currency, and due-days defaults
+* WP-CLI commands (`wp juslintek-invoice`)
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/`.
+1. Upload the plugin folder to `/wp-content/plugins/juslintek-invoices/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Configure it from its settings screen in the WordPress admin.
+3. Configure defaults under **Invoices -> Settings**.
 
 == Frequently Asked Questions ==
-
-= Is this plugin really free? =
-
-Yes. Everything is free — no "Pro" version, no locked features, and no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
 
 = Does this plugin make external HTTP requests? =
 
@@ -45,7 +36,7 @@ No. This plugin runs entirely locally and does not phone home or send analytics.
 
 = Where do I get support? =
 
-Open an issue on the plugin's GitHub repository.
+Open an issue on the plugin's [GitHub repository](https://github.com/juslintek/juslintek-invoices).
 
 == Changelog ==
 

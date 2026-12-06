@@ -1,13 +1,13 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Invoice\CLI;
+namespace Juslintek\Invoices\CLI;
 
-use Gratis\Invoice\InvoicePostType;
+use Juslintek\Invoices\InvoicePostType;
 
 defined('ABSPATH') || exit;
 
 /**
- * WP-CLI commands for Gratis Invoice.
+ * WP-CLI commands for Juslintek Invoices.
  */
 final class InvoiceCommand {
 
@@ -21,10 +21,10 @@ final class InvoiceCommand {
      */
     public function list($args, $assoc_args): void {
         unset($args);
-        $query = ['post_type' => 'gratis_invoice', 'numberposts' => 50];
+        $query = ['post_type' => InvoicePostType::POST_TYPE, 'numberposts' => 50];
         if (! empty($assoc_args['status'])) {
             // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- intentional admin CLI filter.
-            $query['meta_query'] = [['key' => '_status', 'value' => sanitize_text_field((string) $assoc_args['status'])]];
+            $query['meta_query'] = [['key' => InvoicePostType::META_STATUS, 'value' => sanitize_text_field((string) $assoc_args['status'])]];
         }
         $invoices = get_posts($query);
         if (empty($invoices)) {
@@ -34,10 +34,10 @@ final class InvoiceCommand {
         $rows = array_map(static fn($i) => [
             'ID'     => $i->ID,
             'Number' => $i->post_title,
-            'Client' => get_post_meta($i->ID, '_client_name', true),
-            'Total'  => get_post_meta($i->ID, '_currency', true) . ' ' . number_format((float) get_post_meta($i->ID, '_total', true), 2),
-            'Status' => get_post_meta($i->ID, '_status', true),
-            'Due'    => get_post_meta($i->ID, '_due_date', true),
+            'Client' => get_post_meta($i->ID, InvoicePostType::META_CLIENT_NAME, true),
+            'Total'  => get_post_meta($i->ID, InvoicePostType::META_CURRENCY, true) . ' ' . number_format((float) get_post_meta($i->ID, InvoicePostType::META_TOTAL, true), 2),
+            'Status' => get_post_meta($i->ID, InvoicePostType::META_STATUS, true),
+            'Due'    => get_post_meta($i->ID, InvoicePostType::META_DUE_DATE, true),
         ], $invoices);
         \WP_CLI\Utils\format_items('table', $rows, ['ID', 'Number', 'Client', 'Total', 'Status', 'Due']);
     }
@@ -81,7 +81,7 @@ final class InvoiceCommand {
     public function send($args, $assoc_args): void {
         unset($assoc_args);
         $id    = (int) $args[0];
-        $email = (string) get_post_meta($id, '_client_email', true);
+        $email = (string) get_post_meta($id, InvoicePostType::META_CLIENT_EMAIL, true);
         if ($email === '') {
             \WP_CLI::error('No client email set.');
         }
@@ -91,7 +91,7 @@ final class InvoiceCommand {
         }
         $sent = wp_mail($email, 'Invoice: ' . get_the_title($id), $html, ['Content-Type: text/html; charset=UTF-8']);
         if ($sent) {
-            update_post_meta($id, '_status', 'sent');
+            update_post_meta($id, InvoicePostType::META_STATUS, 'sent');
             \WP_CLI::success("Invoice sent to {$email}");
         } else {
             \WP_CLI::error('Failed to send.');
